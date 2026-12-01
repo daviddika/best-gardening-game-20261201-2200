@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunnybrook Garden</title>
+<style>
+  /* Sunnybrook Garden — page shell. All styling is inline here; the game
+     itself draws everything on one canvas, so the page only has to centre
+     that canvas, keep the page readable on any window size, and stay
+     usable with a keyboard or a screen reader. No external files, no
+     network: the <style> below and the module script are the whole page. */
+  :root {
+    color-scheme: light dark;
+    --page-bg: #1d2b1a;
+    --page-ink: #f2f0e4;
+    --panel-bg: #2c3d27;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+  body {
+    background: var(--page-bg);
+    color: var(--page-ink);
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+  }
+  h1 .leaf { color: #9ed67a; }
+  /* The canvas is the whole page: fixed, full-bleed, 1280x480 logical
+     size (its backing store, set by main.js). The screenshots are
+     taken at exactly 1280x480, so the game must fill that viewport
+     with nothing above or below it — a page header above the canvas
+     would push its bottom (and the End Day button) off-screen and
+     make a focus scroll shift clicks between down and up. */
+  canvas#game {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #7ec850;
+    touch-action: none;
+    cursor: pointer;
+  }
+  canvas#game:focus-visible {
+    outline: 3px solid #ffd94d;
+    outline-offset: 3px;
+  }
+  p.hint {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.85;
+    text-align: center;
+    max-width: 640px;
+    line-height: 1.5;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  noscript p {
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+    max-width: 560px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<!-- The page heading and the controls hint are screen-reader-only:
+     the canvas is the whole page (see the style above), and the same
+     words live on the title screen inside the game. -->
+<h1 class="visually-hidden"><span class="leaf">&#127793;</span> Sunnybrook Garden</h1>
+<canvas id="game" width="1280" height="480" tabindex="0" role="img"
+  aria-label="Sunnybrook Garden: a gardening game. Till plots, plant seeds, water them, harvest crops and sell them at the market through the four seasons."></canvas>
+<p class="hint visually-hidden">Click a plot to work it &middot; 1&ndash;3 pick a tool &middot; Tab switches seeds &middot; N ends the day &middot; S seed shop &middot; K market &middot; U quests &middot; G guide &middot; M mute &middot; Esc closes a panel</p>
+<p id="status" class="visually-hidden" aria-live="polite">Sunnybrook Garden is loading.</p>
+<noscript><p>Sunnybrook Garden needs JavaScript to grow. Please enable JavaScript and reload the page.</p></noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
